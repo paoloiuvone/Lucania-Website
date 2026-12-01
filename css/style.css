@@ -257,18 +257,30 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
 }
 
 /* Photo gallery */
+/* Two balanced columns. With an odd number of photos, the first one runs
+   full width as a feature image so no photo is left alone on the last row. */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
   margin-top: 2rem;
 }
 .gallery img {
   width: 100%;
-  height: 240px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.gallery img:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, .14); }
+.gallery img:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 7;
+}
+@media (max-width: 640px) {
+  .gallery { grid-template-columns: 1fr; gap: 1rem; }
+  .gallery img:first-child:nth-last-child(odd) { aspect-ratio: 4 / 3; }
 }
 
 /* Split content + image */
