@@ -6,10 +6,21 @@
   <title>Lucania Contractors LLC | Heavy Civil Construction in South Texas</title>
   <meta name="description" content="Lucania Contractors LLC is a heavy civil construction firm in South Texas specializing in bridge and roadway construction for TxDOT and municipalities.">
   <link rel="icon" type="image/png" href="assets/logo.png">
+  <!-- Show the logo splash once per browser session (skipped on repeat home visits). -->
+  <script>try{if(sessionStorage.getItem('lc-intro'))document.documentElement.classList.add('no-intro');sessionStorage.setItem('lc-intro','1')}catch(e){}</script>
   <link rel="preload" as="image" href="assets/road-roller-night.jpg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+  <!-- ========================== LOGO SPLASH ========================== -->
+  <div class="intro-splash" aria-hidden="true">
+    <div class="intro-splash__logo">
+      <img src="assets/logo-white.png" alt="">
+      <span class="intro-splash__shine"></span>
+    </div>
+    <span class="intro-splash__bar"></span>
+  </div>
 
   <!-- ============================= HEADER ============================= -->
   <header class="site-header">
