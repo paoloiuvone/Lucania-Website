@@ -278,7 +278,13 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
   gap: 2.5rem;
   align-items: center;
 }
-.split img { border-radius: var(--radius); box-shadow: var(--shadow); }
+.split img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
 @media (max-width: 780px) { .split { grid-template-columns: 1fr; } }
 
 /* ==========================================================================
