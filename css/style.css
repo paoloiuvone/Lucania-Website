@@ -475,7 +475,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
   letter-spacing: .22em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, .85);
-  animation-delay: calc(var(--intro-delay) + .2s);
+  animation-delay: .2s;
 }
 .hero--intro h1 {
   font-size: clamp(2.4rem, 7vw, 4.6rem);
@@ -483,8 +483,8 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
   margin-bottom: 1.2rem;
 }
 .hero__line { display: block; }
-.hero__line:nth-child(1) { animation-delay: calc(var(--intro-delay) + .4s); }
-.hero__line:nth-child(2) { animation-delay: calc(var(--intro-delay) + .6s); }
+.hero__line:nth-child(1) { animation-delay: .4s; }
+.hero__line:nth-child(2) { animation-delay: .6s; }
 .hero__rule {
   display: block;
   width: 90px;
@@ -493,15 +493,15 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
   background: var(--red);
   border-radius: 2px;
   transform-origin: center;
-  animation: hero-rule .8s cubic-bezier(.2, .7, .2, 1) calc(var(--intro-delay) + .9s) both;
+  animation: hero-rule .8s cubic-bezier(.2, .7, .2, 1) .9s both;
 }
-.hero__text { animation-delay: calc(var(--intro-delay) + 1.05s); }
+.hero__text { animation-delay: 1.05s; }
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: .9rem;
-  animation-delay: calc(var(--intro-delay) + 1.25s);
+  animation-delay: 1.25s;
 }
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(28px); }
@@ -523,7 +523,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
   margin-left: -13px;
   border: 2px solid rgba(255, 255, 255, .75);
   border-radius: 14px;
-  animation: hero-rise .9s ease calc(var(--intro-delay) + 1.8s) both;
+  animation: hero-rise .9s ease 1.8s both;
 }
 .hero__scroll span {
   position: absolute;
@@ -552,72 +552,8 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
 [id] { scroll-margin-top: 80px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-splash { display: none; }
   .hero__slide,
   .hero__eyebrow, .hero__line, .hero__rule, .hero__text, .hero__actions,
   .hero__scroll, .hero__scroll span { animation: none; }
   .hero__slide:first-child { opacity: 1; }
-}
-
-/* ==========================================================================
-   Logo splash (home page, first visit per browser session)
-   Red panel -> logo zooms into focus -> shine sweeps across it -> loading
-   line draws -> panel slides up to reveal the hero. CSS only; a tiny inline
-   script in index.html adds .no-intro on repeat views in the same session.
-   ========================================================================== */
-:root { --intro-delay: 2.2s; }           /* hero text waits for the splash */
-.no-intro { --intro-delay: 0s; }
-.no-intro .intro-splash { display: none; }
-
-.intro-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.6rem;
-  background: var(--red);
-  animation: splash-out .8s cubic-bezier(.7, 0, .2, 1) 1.9s forwards;
-}
-.intro-splash__logo {
-  position: relative;
-  width: min(340px, 70vw);
-  animation: splash-logo 1s cubic-bezier(.2, .7, .2, 1) .1s both;
-}
-.intro-splash__logo img { width: 100%; height: auto; }
-.intro-splash__shine {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%) no-repeat;
-  background-size: 250% 100%;
-  background-position: 150% 0;
-  -webkit-mask: url("../assets/logo-white.png") center / contain no-repeat;
-          mask: url("../assets/logo-white.png") center / contain no-repeat;
-  animation: splash-shine 1s ease-in-out .9s both;
-}
-.intro-splash__bar {
-  display: block;
-  width: min(180px, 40vw);
-  height: 3px;
-  background: rgba(255, 255, 255, .9);
-  border-radius: 2px;
-  transform-origin: left;
-  animation: splash-bar 1.5s cubic-bezier(.4, 0, .2, 1) .2s both;
-}
-@keyframes splash-logo {
-  from { opacity: 0; transform: scale(.8); filter: blur(8px); }
-  to   { opacity: 1; transform: none; filter: none; }
-}
-@keyframes splash-shine {
-  from { background-position: 150% 0; }
-  to   { background-position: -50% 0; }
-}
-@keyframes splash-bar {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-@keyframes splash-out {
-  to { transform: translateY(-100%); visibility: hidden; }
 }

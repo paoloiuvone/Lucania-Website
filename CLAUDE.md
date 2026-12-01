@@ -34,10 +34,6 @@ is served. It is hosted free on **GitHub Pages** at the custom domain **lucaniac
   Services submenu on small screens). Keep the site working with JS disabled — nothing essential should
   depend on it. Avoid adding libraries or heavy scripts; "fast and lightweight" is a hard requirement
   from the site owner.
-- **Home page intro** (`index.html`): a red logo splash, then a full-screen hero slideshow, all done in
-  CSS (`.intro-splash`, `.hero--intro` in `style.css`). A one-line inline script in `index.html`'s `<head>`
-  adds `.no-intro` to skip the splash on repeat views in the same browser session. Without JS the splash
-  simply always plays. Hero text delays use `--intro-delay` so they start after the splash.
 
 ## Brand assets
 
