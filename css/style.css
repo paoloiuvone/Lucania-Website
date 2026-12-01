@@ -102,9 +102,13 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 72px;
+  min-height: 92px;
 }
-.nav__logo img { height: 46px; width: auto; }
+.nav__logo img { height: 66px; width: auto; }
+@media (max-width: 860px) {
+  .nav { min-height: 76px; }
+  .nav__logo img { height: 54px; }
+}
 
 .nav__toggle {
   display: none;
@@ -423,8 +427,8 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
    4 slides x 6s = 24s loop. Respects "reduce motion" settings.
    ========================================================================== */
 .hero--intro {
-  min-height: calc(100vh - 72px);
-  min-height: calc(100svh - 72px);
+  min-height: calc(100vh - 92px);
+  min-height: calc(100svh - 92px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -549,7 +553,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
 }
 
 /* Keep anchored sections clear of the sticky header */
-[id] { scroll-margin-top: 80px; }
+[id] { scroll-margin-top: 104px; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__slide,
