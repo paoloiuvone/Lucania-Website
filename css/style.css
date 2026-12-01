@@ -416,3 +416,144 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
   }
   .dropdown a { padding-left: 40px; }
 }
+
+/* ==========================================================================
+   Home page intro (full-screen animated hero)
+   Pure CSS: crossfading slideshow with slow zoom + staggered text entrance.
+   4 slides x 6s = 24s loop. Respects "reduce motion" settings.
+   ========================================================================== */
+.hero--intro {
+  min-height: calc(100vh - 72px);
+  min-height: calc(100svh - 72px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 6rem 0;
+  background-color: #14181b;
+}
+.hero--intro::before {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at center, rgba(20, 24, 27, .25) 0%, rgba(20, 24, 27, .65) 100%),
+    linear-gradient(180deg, rgba(20, 24, 27, .35), rgba(20, 24, 27, .6));
+}
+.hero--intro .container { z-index: 2; }
+
+.hero__slides { position: absolute; inset: 0; z-index: 0; }
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: hero-slide 24s linear infinite;
+  will-change: opacity, transform;
+}
+.hero__slide:nth-child(2) { animation-delay: 6s; }
+.hero__slide:nth-child(3) { animation-delay: 12s; }
+.hero__slide:nth-child(4) { animation-delay: 18s; }
+@keyframes hero-slide {
+  0%   { opacity: 0; transform: scale(1.14); }
+  5%   { opacity: 1; }
+  25%  { opacity: 1; }
+  31%  { opacity: 0; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+
+/* Staggered text entrance */
+.hero__eyebrow,
+.hero__line,
+.hero__text,
+.hero__actions {
+  animation: hero-rise .9s cubic-bezier(.2, .7, .2, 1) both;
+}
+.hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .85);
+  animation-delay: .2s;
+}
+.hero--intro h1 {
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  letter-spacing: -.01em;
+  margin-bottom: 1.2rem;
+}
+.hero__line { display: block; }
+.hero__line:nth-child(1) { animation-delay: .4s; }
+.hero__line:nth-child(2) { animation-delay: .6s; }
+.hero__rule {
+  display: block;
+  width: 90px;
+  height: 4px;
+  margin: 0 auto 1.4rem;
+  background: var(--red);
+  border-radius: 2px;
+  transform-origin: center;
+  animation: hero-rule .8s cubic-bezier(.2, .7, .2, 1) .9s both;
+}
+.hero__text { animation-delay: 1.05s; }
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .9rem;
+  animation-delay: 1.25s;
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-rule {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Scroll cue */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  z-index: 2;
+  width: 26px;
+  height: 42px;
+  margin-left: -13px;
+  border: 2px solid rgba(255, 255, 255, .75);
+  border-radius: 14px;
+  animation: hero-rise .9s ease 1.8s both;
+}
+.hero__scroll span {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  background: #fff;
+  border-radius: 2px;
+  animation: hero-scroll 1.8s ease-in-out infinite;
+}
+@keyframes hero-scroll {
+  0%   { opacity: 0; transform: translateY(0); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+
+@media (max-width: 520px) {
+  .hero__eyebrow { font-size: .72rem; letter-spacing: .18em; }
+  .hero__eyebrow span { display: block; }
+  .hero__eyebrow .hero__dot { display: none; }
+}
+
+/* Keep anchored sections clear of the sticky header */
+[id] { scroll-margin-top: 80px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide,
+  .hero__eyebrow, .hero__line, .hero__rule, .hero__text, .hero__actions,
+  .hero__scroll, .hero__scroll span { animation: none; }
+  .hero__slide:first-child { opacity: 1; }
+}

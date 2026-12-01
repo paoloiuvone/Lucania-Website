@@ -6,6 +6,7 @@
   <title>Lucania Contractors LLC | Heavy Civil Construction in South Texas</title>
   <meta name="description" content="Lucania Contractors LLC is a heavy civil construction firm in South Texas specializing in bridge and roadway construction for TxDOT and municipalities.">
   <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preload" as="image" href="assets/road-roller-night.jpg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -35,16 +36,33 @@
   </header>
 
   <!-- ============================== HERO ============================== -->
-  <section class="hero" style="background-image: url('assets/hero-1.jpg');">
-    <div class="container">
-      <h1>Building Texas Infrastructure</h1>
-      <p>A heavy civil construction firm delivering top-tier bridge and roadway construction across South Texas.</p>
-      <a href="contact.html" class="btn">Get in Touch</a>
+  <section class="hero hero--intro">
+    <!-- Slideshow: pure CSS crossfade + slow zoom. Add/remove slides here and
+         adjust the delays in css/style.css (.hero__slide:nth-child). -->
+    <div class="hero__slides" aria-hidden="true">
+      <div class="hero__slide" style="background-image: url('assets/road-roller-night.jpg');"></div>
+      <div class="hero__slide" style="background-image: url('assets/bridge-deck-rebar.jpg');"></div>
+      <div class="hero__slide" style="background-image: url('assets/road-paver.jpg');"></div>
+      <div class="hero__slide" style="background-image: url('assets/bridge-beams.jpg');"></div>
     </div>
+    <div class="container">
+      <p class="hero__eyebrow"><span>Heavy Civil Construction</span><span class="hero__dot"> &middot; </span><span>South Texas</span></p>
+      <h1>
+        <span class="hero__line">Building Texas</span>
+        <span class="hero__line">Infrastructure</span>
+      </h1>
+      <span class="hero__rule" aria-hidden="true"></span>
+      <p class="hero__text">Bridge and roadway construction for TxDOT and municipalities &mdash; built safely, on schedule, and to last.</p>
+      <div class="hero__actions">
+        <a href="contact.html" class="btn">Get in Touch</a>
+        <a href="#our-work" class="btn btn--ghost">See Our Work</a>
+      </div>
+    </div>
+    <a class="hero__scroll" href="#who-we-are" aria-label="Scroll to content"><span></span></a>
   </section>
 
   <!-- ============================ WHO WE ARE ========================== -->
-  <section class="section">
+  <section class="section" id="who-we-are">
     <div class="container">
       <h2 class="section-title">Who We Are</h2>
       <p class="lead">
@@ -81,7 +99,7 @@
   </section>
 
   <!-- ============================ OUR WORK =========================== -->
-  <section class="section">
+  <section class="section" id="our-work">
     <div class="container">
       <h2 class="section-title">Our Work</h2>
       <p class="lead">Bridges and roadways built by our crews across South Texas.</p>
