@@ -14,7 +14,7 @@ and to host **for free** on GitHub Pages using the domain **lucaniacontractors.c
 |------|------|
 | `index.html` | Home ("Who We Are") |
 | `bridges-structures.html` | Services → Bridges & Structures |
-| `underground-utilities.html` | Services → Underground Utilities |
+| `roadway-construction.html` | Services → Roadway Construction |
 | `employment.html` | Employment |
 | `contact.html` | Contact Us |
 | `404.html` | Shown for unknown URLs |
@@ -116,7 +116,7 @@ To send submissions somewhere else, change the email in this line of `contact.ht
 - **Change phone/email/address:** they appear in the footer of every page and on `contact.html`.
   Search each file for `956-890-6069` or `admin@lucaniacontractors.com`.
 - **Add project photos to a gallery:** drop image files into the `assets/` folder, then in
-  `bridges-structures.html` or `underground-utilities.html` add lines inside the `<div class="gallery">`:
+  `bridges-structures.html` or `roadway-construction.html` add lines inside the `<div class="gallery">`:
   ```html
   <img src="assets/your-photo.jpg" alt="Description of the project" loading="lazy">
   ```

@@ -22,7 +22,7 @@ is served. It is hosted free on **GitHub Pages** at the custom domain **lucaniac
 - **Every page is standalone and self-contained.** The header (`<header class="site-header">`) and footer
   (`<footer class="site-footer">`) markup is **duplicated in each HTML file** — there is no templating or
   includes. When you change navigation, contact info, or footer content, you must update **all five
-  pages** (`index.html`, `bridges-structures.html`, `underground-utilities.html`, `employment.html`,
+  pages** (`index.html`, `bridges-structures.html`, `roadway-construction.html`, `employment.html`,
   `contact.html`) plus `404.html` where applicable. Keep them in sync.
 - The **active nav link** on each page is marked with `class="is-active"` — set it to the current page.
 - **All styling lives in `css/style.css`.** It uses CSS custom properties defined in `:root`; the brand
